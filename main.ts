@@ -18,6 +18,12 @@ if (LINE.includes("\n") || LINE.trim() !== LINE) {
 const wordCount = LINE.split(/\s+/).length;
 console.log(`Gate check passed: ${LINE.length} chars, ${wordCount} words.`);
 
+// The formula must keep its two-signal rule and its quiet-day digest.
+for (const required of ["two independent signals", "dedupe", "one digest"]) {
+  if (!LINE.includes(required)) throw new Error(`formula is missing ${required}`);
+}
+console.log("Formula check passed: threshold, dedupe, digest present.");
+
 mkdirSync("/output", { recursive: true });
 writeFileSync("/output/entry.txt", LINE, { encoding: "utf8", mode: 0o644 });
 chmodSync("/output/entry.txt", 0o644);
